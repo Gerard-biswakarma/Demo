@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhythm Space</title>
+  <style>
+    :root {
+      --bg: #111116;
+      --panel: rgba(20, 25, 45, 0.95);
+      --accent: #f44;
+      --text: #f2f2f8;
+      --muted: #b8bac8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at top, rgba(244, 68, 68, 0.18), transparent 25%),
+        linear-gradient(180deg, #0d0d14 0%, #141826 40%, #09090f 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand strong {
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 4vw, 4rem);
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 44rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fa5252, #ff7b7b);
+      color: white;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: 0.96;
+    }
+
+    .hero-aside {
+      display: grid;
+      gap: 18px;
+    }
+
+    .stats {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .section {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 26px;
+    }
+
+    .section h2 {
+      margin-bottom: 18px;
+      font-size: 1.6rem;
+    }
+
+    .player {
+      display: grid;
+      gap: 22px;
+    }
+
+    .audio-player {
+      display: grid;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .audio-player audio {
+      width: 100%;
+      border-radius: 16px;
+      background: #0b0c13;
+      padding: 8px;
+    }
+
+    .playlist {
+      display: grid;
+      gap: 14px;
+    }
+
+    .track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .track:hover,
+    .track.active {
+      background: rgba(244, 68, 68, 0.16);
+    }
+
+    .track strong {
+      font-size: 1rem;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .screenshot {
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      min-height: 190px;
+      position: relative;
+    }
+
+    .screenshot::before {
+      content: "";
+      display: block;
+      padding-top: 56%;
+    }
+
+    .screenshot-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .screenshot-title {
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .screenshot-tag {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .share-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .share-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 10px 18px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .share-pill:hover {
+      background: rgba(244, 68, 68, 0.18);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <strong>Rhythm Space</strong>
+        <span>music hub</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#player">Player</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#share">Share</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Discover fresh beats, curated playlists, and immersive music visuals.</h1>
+        <p>Rhythm Space is a sleek music landing page with a built-in audio player, song list, and screenshot gallery for the latest music experience.</p>
+        <div class="hero-actions">
+          <a class="button" href="#player">Listen Now</a>
+          <a class="button" href="#screenshots">View Screens</a>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <div class="stat-card">
+          <strong>24/7</strong>
+          <p>Stream ambient and energetic tracks anytime.</p>
+        </div>
+        <div class="stat-card">
+          <strong>12+</strong>
+          <p>Daily curated playlists and artist highlights.</p>
+        </div>
+        <div class="stat-card">
+          <strong>SS Included</strong>
+          <p>Browse screenshot-style previews of music visuals.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="player" class="section player">
+      <div>
+        <h2>Music Player</h2>
+        <div class="audio-player">
+          <audio id="audio" controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+          </audio>
+          <p style="color: var(--muted);">Select a track from the playlist to start listening instantly.</p>
+        </div>
+      </div>
+
+      <div class="playlist" id="playlist">
+        <div class="track active" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+          <strong>Track 1: Sunset Drive</strong>
+          <span>3:12</span>
+        </div>
+        <div class="track" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+          <strong>Track 2: Neon Beats</strong>
+          <span>4:01</span>
+        </div>
+        <div class="track" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">
+          <strong>Track 3: Midnight Pulse</strong>
+          <span>5:04</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <h2>SS Gallery</h2>
+      <p style="color: var(--muted); margin-bottom: 20px;">Screenshots of music moments and interface style previews to show how the site looks in action.</p>
+      <div class="screenshots-grid">
+        <div class="screenshot">
+          <div class="screenshot-content">
+            <div class="screenshot-title">Now Playing</div>
+            <div class="screenshot-tag">Clean UI with waveforms</div>
+          </div>
+        </div>
+        <div class="screenshot">
+          <div class="screenshot-content">
+            <div class="screenshot-title">Playlist View</div>
+            <div class="screenshot-tag">Track selection and cover art</div>
+          </div>
+        </div>
+        <div class="screenshot">
+          <div class="screenshot-content">
+            <div class="screenshot-title">Artist Showcase</div>
+            <div class="screenshot-tag">Featured artists and mood boards</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="share" class="section">
+      <h2>Share the Vibe</h2>
+      <p style="color: var(--muted); margin-bottom: 18px;">Quick share links for socials and music platforms.</p>
+      <div class="share-bar">
+        <div class="share-pill" onclick="share('Facebook')">Share to Facebook</div>
+        <div class="share-pill" onclick="share('Twitter')">Share to Twitter</div>
+        <div class="share-pill" onclick="share('Email')">Share by Email</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const tracks = document.querySelectorAll('.track');
+
+    tracks.forEach(track => {
+      track.addEventListener('click', () => {
+        document.querySelector('.track.active').classList.remove('active');
+        track.classList.add('active');
+        audio.src = track.dataset.src;
+        audio.play();
+      });
+    });
+
+    function share(platform) {
+      const message = `Check out Rhythm Space: a music page with player and SS gallery.`;
+      alert(`${platform} share placeholder:\n${message}`);
+    }
+  </script>
+</body>
+</html>
